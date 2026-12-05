@@ -243,4 +243,850 @@
     <div class="resume-card" id="resume-card">
       <div>
         <div class="resume-tag">↻ Continue Learning</div>
-        <div class="resume-title" id="resume-title">Indian History<
+        <div class="resume-title" id="resume-title">Indian History</div>
+        <div class="resume-sub" id="resume-sub">Last practiced recently</div>
+      </div>
+      <button class="resume-btn" onclick="resumeLastActivity()">Resume →</button>
+    </div>
+
+    <div class="hero-card">
+      <div>
+        <span class="hero-tag">⚡ Quick Revision</span>
+        <h3>All-India Mixed Mock</h3>
+        <p>Custom question count & real CBT timer</p>
+      </div>
+      <button class="hero-btn" onclick="openConfigModal({ type: 'all', title: 'All-India Mixed Mock' })">Configure →</button>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">Subject Question Banks</span>
+      <span style="font-size:11px; color:var(--primary); cursor:pointer; font-weight:600;" onclick="openTaxRoot()">Exam Explorer →</span>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card" onclick="openConfigModal({ type: 'subject', subject: 'history', title: 'Indian History' })">
+        <div class="bento-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">🏛️</div>
+        <h4>History</h4>
+        <span id="cnt-history">0 Questions</span>
+      </div>
+      <div class="bento-card" onclick="openConfigModal({ type: 'subject', subject: 'polity', title: 'Indian Polity' })">
+        <div class="bento-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">⚖️</div>
+        <h4>Polity</h4>
+        <span id="cnt-polity">0 Questions</span>
+      </div>
+      <div class="bento-card" onclick="openConfigModal({ type: 'subject', subject: 'science', title: 'General Science' })">
+        <div class="bento-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">🧬</div>
+        <h4>Science</h4>
+        <span id="cnt-science">0 Questions</span>
+      </div>
+      <div class="bento-card" onclick="switchTab('notes')">
+        <div class="bento-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">📄</div>
+        <h4>Notes & PDFs</h4>
+        <span>Formula & GK Capsules</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: 3-LEVEL HIERARCHICAL EXAM EXPLORER -->
+  <div class="view" id="view-exams">
+    <div class="crumb-bar" id="tax-crumbs" style="display:none;">
+      <button class="back-pill" onclick="taxGoBack()">← Back</button>
+      <span class="crumb-text" id="crumb-label">Boards</span>
+    </div>
+    <div class="greet" style="margin-bottom: 14px;">
+      <h2 id="tax-heading">Choose Your Board</h2>
+      <p id="tax-subheading">Step 1 of 3 • Select an examination board</p>
+    </div>
+    <input type="text" class="search-box" id="exam-search" placeholder="Search boards, exams, or buckets..." onkeyup="renderTaxonomy()" />
+    <div id="tax-list"></div>
+  </div>
+
+  <!-- VIEW 3: NOTES & PDF HUB -->
+  <div class="view" id="view-notes">
+    <div class="greet" style="margin-bottom: 12px;">
+      <h2>Notes & PDF Hub</h2>
+      <p>Short revision capsules, formula sheets & PYQ PDFs</p>
+    </div>
+    <div class="filter-bar" id="pdf-filters">
+      <button class="f-chip active" onclick="filterPdfs('all', this)">All Notes</button>
+      <button class="f-chip" onclick="filterPdfs('Maths', this)">Maths</button>
+      <button class="f-chip" onclick="filterPdfs('GS', this)">General Studies</button>
+      <button class="f-chip" onclick="filterPdfs('Current Affairs', this)">Current Affairs</button>
+    </div>
+    <div id="pdf-list"></div>
+  </div>
+
+  <!-- VIEW 4: SAVED / BOOKMARKED QUESTIONS -->
+  <div class="view" id="view-saved">
+    <div class="greet" style="margin-bottom: 14px;">
+      <h2>Saved Questions</h2>
+      <p>Your bookmarked revision notebook</p>
+    </div>
+    <div id="saved-list"></div>
+  </div>
+
+  <!-- VIEW 5: ANALYTICS & TEST HISTORY -->
+  <div class="view" id="view-analytics">
+    <div class="greet" style="margin-bottom: 14px;">
+      <h2>Performance Analytics</h2>
+      <p>Lifetime stats & recent test scorecards</p>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card">
+        <span style="font-size:11px;">QUESTIONS SOLVED</span>
+        <h2 id="stat-att" style="margin-top:6px; color: var(--primary);">0</h2>
+      </div>
+      <div class="bento-card">
+        <span style="font-size:11px;">OVERALL ACCURACY</span>
+        <h2 id="stat-acc" style="margin-top:6px; color: var(--green);">0%</h2>
+      </div>
+    </div>
+    <div class="sec-head"><span class="sec-title">Recent Mock Scorecards</span></div>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- VIEW 6: ACTIVE CBT QUIZ ENGINE -->
+  <div class="view" id="view-quiz">
+    <div class="q-topbar">
+      <button class="btn btn-sec" style="padding:6px 10px;" onclick="exitQuiz()">← Exit</button>
+      <strong id="quiz-title" style="font-size:13px;">Mock Test</strong>
+      <div class="q-timer" id="q-timer">Practice</div>
+    </div>
+
+    <div class="palette-panel">
+      <div class="legend-row">
+        <div class="leg-item"><span class="leg-dot" style="background:var(--green);"></span>Ans</div>
+        <div class="leg-item"><span class="leg-dot" style="background:var(--red);"></span>Not Ans</div>
+        <div class="leg-item"><span class="leg-dot" style="background:var(--purple);"></span>Review</div>
+        <div class="leg-item"><span class="leg-dot" style="background:var(--surface-2); border:1px solid var(--border);"></span>Unvisited</div>
+      </div>
+      <div class="palette-grid" id="q-palette"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <div>
+          <strong id="q-progress" style="color:var(--text);">Q 1 / 5</strong>
+          <span class="exam-tag" id="q-exam-tag" style="margin-left:6px;">PYQ</span>
+        </div>
+        <button class="star-btn" id="bookmark-btn" onclick="toggleBookmark()">☆ Save</button>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-options"></div>
+      <div class="exp-box" id="q-exp"></div>
+
+      <div class="q-actions-top">
+        <button class="btn btn-sec" onclick="clearResponse()">Clear</button>
+        <button class="btn btn-pur" onclick="markReviewNext()">Mark Review & Next</button>
+      </div>
+      <div class="q-actions-bot">
+        <button class="btn btn-sec" onclick="navQ(-1)">← Prev</button>
+        <button class="btn btn-pri" onclick="navQ(1)">Save & Next →</button>
+        <button class="btn btn-grn" onclick="finishQuiz()">Submit Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 7: POST-EXAM RESULT & SOLUTIONS -->
+  <div class="view" id="view-result">
+    <div class="res-hero">
+      <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;" id="res-test-name">TEST SCORECARD</div>
+      <div class="res-score" id="res-score">0.00</div>
+      <div style="font-size:12px; color:#cbd5e1;" id="res-sub-info">Accuracy: 0% • Time: 00:00</div>
+    </div>
+
+    <div class="res-grid">
+      <div class="res-stat"><strong style="color:var(--green);" id="r-ok">0</strong><span>Correct</span></div>
+      <div class="res-stat"><strong style="color:var(--red);" id="r-bad">0</strong><span>Wrong</span></div>
+      <div class="res-stat"><strong style="color:var(--muted);" id="r-skip">0</strong><span>Skipped</span></div>
+      <div class="res-stat"><strong style="color:var(--primary);" id="r-acc">0%</strong><span>Accuracy</span></div>
+    </div>
+
+    <div class="sec-head"><span class="sec-title">Detailed Solutions</span></div>
+    <div class="filter-bar">
+      <button class="f-chip active" onclick="filterSolutions('all', this)">All</button>
+      <button class="f-chip" onclick="filterSolutions('wrong', this)">Wrong</button>
+      <button class="f-chip" onclick="filterSolutions('skip', this)">Skipped</button>
+      <button class="f-chip" onclick="filterSolutions('correct', this)">Correct</button>
+    </div>
+    <div id="solutions-list"></div>
+
+    <button class="btn btn-pri" style="width:100%; padding:13px; margin-top:10px;" onclick="switchTab('home')">Back to Dashboard</button>
+  </div>
+</div>
+
+<!-- CUSTOM QUIZ CONFIG MODAL -->
+<div class="modal" id="config-modal">
+  <div class="modal-box">
+    <h3 id="modal-title" style="font-size:17px;">Configure Test</h3>
+    <p id="modal-avail" style="font-size:12px; color:var(--muted); margin-top:2px;">Available: 0 Questions</p>
+
+    <span class="cfg-label">1. Number of Questions (Shuffled)</span>
+    <div class="pill-group" id="cfg-count-group">
+      <button class="cfg-pill active" onclick="selectCfg('count', 'all', this)">All</button>
+      <button class="cfg-pill" onclick="selectCfg('count', 5, this)">5 Qs</button>
+      <button class="cfg-pill" onclick="selectCfg('count', 10, this)">10 Qs</button>
+      <button class="cfg-pill" onclick="selectCfg('count', 25, this)">25 Qs</button>
+      <button class="cfg-pill" onclick="selectCfg('count', 50, this)">50 Qs</button>
+    </div>
+
+    <span class="cfg-label">2. Negative Marking (Exam Mode)</span>
+    <div class="pill-group" id="cfg-neg-group">
+      <button class="cfg-pill" onclick="selectCfg('neg', 0, this)">No Negative</button>
+      <button class="cfg-pill" onclick="selectCfg('neg', 0.25, this)">-0.25 (SSC)</button>
+      <button class="cfg-pill active" onclick="selectCfg('neg', 0.33, this)">-0.33 (RRB/BPSC)</button>
+    </div>
+
+    <span class="cfg-label">3. Choose Mode to Start</span>
+    <div class="mode-opt" onclick="startQuiz('practice')">
+      <h4>📖 Practice / Learning Mode</h4>
+      <p>Instant right/wrong feedback & explanation on every click.</p>
+    </div>
+    <div class="mode-opt" onclick="startQuiz('exam')">
+      <h4>⏱️ Real CBT Exam Mode</h4>
+      <p>Countdown timer + Question Palette + Final Scorecard analysis.</p>
+    </div>
+
+    <button class="btn btn-sec" style="width:100%; margin-top:12px;" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- FLOATING BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+  <button class="nav-item" id="nav-exams" onclick="openTaxRoot()"><span>📖</span>Exams</button>
+  <button class="nav-item" id="nav-notes" onclick="switchTab('notes')"><span>📄</span>Notes</button>
+  <button class="nav-center" onclick="switchTab('home')" title="Home">⊞</button>
+  <button class="nav-item" id="nav-saved" onclick="switchTab('saved')"><span>🔖</span>Saved</button>
+  <button class="nav-item" id="nav-analytics" onclick="switchTab('analytics')"><span>📈</span>Stats</button>
+</div>
+
+<!-- LOAD EXTERNAL QUESTION BANK FILES -->
+<script src="data/history.js"></script>
+<script src="data/polity.js"></script>
+<script src="data/science.js"></script>
+
+<script>
+  const bank = window.QUESTION_BANK || { history: [], polity: [], science: [] };
+  // Tag each item with its source subject automatically for seamless filtering
+  const tagSub = (arr, sub) => (arr || []).map(item => ({ ...item, _sub: item.subject || sub }));
+  const allQuestions = [
+    ...tagSub(bank.history, 'history'),
+    ...tagSub(bank.polity, 'polity'),
+    ...tagSub(bank.science, 'science')
+  ];
+
+  // Backward-compatible text/options helpers (supports both String and {en, hi} Object)
+  let appLang = localStorage.getItem('sh_lang') || 'en';
+  function getTxt(val) {
+    if (!val) return '';
+    if (typeof val === 'string') return val;
+    return val[appLang] || val.en || val.hi || '';
+  }
+  function getOpts(val) {
+    if (!val) return [];
+    if (Array.isArray(val)) return val;
+    return val[appLang] || val.en || val.hi || [];
+  }
+
+  // 1. ANNOUNCEMENTS TICKER DATA
+  const ANNOUNCEMENTS = [
+    { tag: "NEW", text: "SSC CGL & RRB NTPC 3-Level PYQ Explorer is now live!" },
+    { tag: "NEW", text: "BPSC & BSSC Inter-Level History & Polity sets updated." },
+    { tag: "TIP", text: "Use Practice Mode for instant explanations or CBT Mode for real negative marking." }
+  ];
+
+  // 2. 3-LEVEL HIERARCHICAL EXAM TAXONOMY
+  const EXAM_TAXONOMY = [
+    {
+      id: "SSC",
+      name: "SSC EXAMS",
+      sub: "CGL, CHSL, MTS, CPO, Selection Post",
+      icon: "🏛️",
+      badge: "NEW",
+      badgeType: "new",
+      exams: [
+        { id: "SSC CGL", name: "SSC CGL (Tier I & II)", sub: "Combined Graduate Level PYQs", icon: "🎓", badge: "HOT", badgeType: "new" },
+        { id: "SSC CHSL", name: "SSC CHSL (10+2)", sub: "Lower Division Clerk & DEO", icon: "📝", badge: "", badgeType: "" },
+        { id: "SSC MTS", name: "SSC MTS & Havaldar", sub: "General Awareness & Reasoning", icon: "📋", badge: "", badgeType: "" },
+        { id: "SSC CPO", name: "SSC CPO SI", sub: "Coming Soon", icon: "🛡️", badge: "COMING SOON", badgeType: "soon", comingSoon: true }
+      ]
+    },
+    {
+      id: "RRB",
+      name: "RAILWAY EXAMS (RRB)",
+      sub: "NTPC, Group D, ALP, Technician, RPF",
+      icon: "🚆",
+      badge: "NEW",
+      badgeType: "new",
+      exams: [
+        { id: "RRB NTPC", name: "RRB NTPC (Graduate & UG)", sub: "CBT-1 & CBT-2 General Science & GK", icon: "🚄", badge: "NEW", badgeType: "new" },
+        { id: "RRB Group D", name: "RRB Group D", sub: "Science & Current Affairs Specials", icon: "⚙️", badge: "", badgeType: "" },
+        { id: "RRB ALP", name: "RRB ALP & Technician", sub: "Coming Soon", icon: "🔧", badge: "COMING SOON", badgeType: "soon", comingSoon: true }
+      ]
+    },
+    {
+      id: "BPSC",
+      name: "BIHAR STATE EXAMS",
+      sub: "BPSC Prelims, BSSC Inter-Level, Bihar Police",
+      icon: "📜",
+      badge: "NEW",
+      badgeType: "new",
+      exams: [
+        { id: "BPSC", name: "BPSC Combined Prelims", sub: "Bihar History, Polity & General Science", icon: "🏛️", badge: "NEW", badgeType: "new" },
+        { id: "BSSC", name: "BSSC 2nd Inter-Level", sub: "GK, General Science & Bihar Special", icon: "📚", badge: "", badgeType: "" }
+      ]
+    },
+    {
+      id: "DEFENCE",
+      name: "DEFENCE & IB EXAMS",
+      sub: "IB ACIO, Security Assistant, CDS, AFCAT",
+      icon: "🛡️",
+      badge: "COMING SOON",
+      badgeType: "soon",
+      comingSoon: true,
+      exams: []
+    }
+  ];
+
+  // Level 3 Standard Buckets under every Specific Exam
+  const EXAM_BUCKETS = [
+    { id: "chapter", name: "Chapter-Wise PYQs", sub: "Topic-by-topic previous year questions", icon: "📑", badge: "RECOMMENDED", badgeType: "new" },
+    { id: "shift", name: "Shift-Wise Papers", sub: "Actual exam shift sets with full timer", icon: "⏱️", badge: "", badgeType: "" },
+    { id: "top", name: "Top Expected Questions", sub: "High-yield repeated exam questions", icon: "🔥", badge: "NEW", badgeType: "new" }
+  ];
+
+  // 3. PDF NOTES HUB DATA (Replace '#' with your Google Drive / Telegram PDF URLs)
+  const PDF_NOTES = [
+    { cat: "Maths", title: "Complete Geometry & Mensuration Formula Sheet", desc: "All 2D/3D theorems & shortcut identities for SSC CGL/CHSL.", pages: "14 Pages", url: "#add-pdf-link" },
+    { cat: "GS", title: "Ancient & Modern Indian History Timeline", desc: "Chronological NCERT summary from Indus Valley to 1947.", pages: "22 Pages", url: "#add-pdf-link" },
+    { cat: "GS", title: "Indian Constitution: Important Articles & Schedules", desc: "Quick one-liner revision capsule for BPSC, SSC & RRB.", pages: "10 Pages", url: "#add-pdf-link" },
+    { cat: "Current Affairs", title: "Monthly National & Bihar Current Affairs Digest", desc: "Appointments, awards, schemes & sports highlights.", pages: "18 Pages", url: "#add-pdf-link" }
+  ];
+
+  // Navigation & Quiz State
+  let taxLevel = 1; // 1 = Boards, 2 = Exams, 3 = Buckets
+  let selBoard = null, selExam = null;
+  let currentFilterObj = { type: 'all', title: 'All-India Mixed Mock' };
+  let quizMode = 'practice', cfgCount = 'all', cfgNeg = 0.33;
+  let activeQs = [], curIdx = 0, answers = [], visited = [], markedReview = [];
+  let totalTimeSec = 0, timerSec = 0, timerId = null, lastResultData = [];
+
+  let savedIds = JSON.parse(localStorage.getItem('sh_saved') || '[]');
+  let stats = JSON.parse(localStorage.getItem('sh_stats') || '{"attempted":0,"correct":0}');
+  let testHistory = JSON.parse(localStorage.getItem('sh_history') || '[]');
+  let userName = localStorage.getItem('sh_username') || 'Aspirant';
+
+  function initApp() {
+    document.getElementById('user-greeting').textContent = `Welcome, ${userName}`;
+    document.getElementById('cnt-history').textContent = `${(bank.history || []).length} Questions`;
+    document.getElementById('cnt-polity').textContent = `${(bank.polity || []).length} Questions`;
+    document.getElementById('cnt-science').textContent = `${(bank.science || []).length} Questions`;
+    document.getElementById('total-bank-stat').textContent = `${allQuestions.length} Total Questions Ready • Modular Bank`;
+
+    // Render Ticker
+    document.getElementById('ticker-content').innerHTML = ANNOUNCEMENTS.map(a =>
+      `<span class="ticker-item"><span class="ticker-new">[${a.tag}]</span>${a.text}</span>`
+    ).join('');
+
+    updateStreak();
+    renderResumeCard();
+    renderTaxonomy();
+    renderPdfs('all');
+    updateStatsUI();
+  }
+
+  function updateStreak() {
+    const today = new Date().toDateString();
+    const lastVisit = localStorage.getItem('sh_last_visit');
+    let streak = parseInt(localStorage.getItem('sh_streak') || '1', 10);
+    if (lastVisit && lastVisit !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      streak = (lastVisit === yesterday) ? streak + 1 : 1;
+    }
+    localStorage.setItem('sh_last_visit', today);
+    localStorage.setItem('sh_streak', streak);
+    document.getElementById('top-streak').textContent = `🔥 ${streak}d`;
+  }
+
+  function renderResumeCard() {
+    const last = JSON.parse(localStorage.getItem('sh_last_activity') || 'null');
+    const card = document.getElementById('resume-card');
+    if (!last) { card.classList.remove('show'); return; }
+    card.classList.add('show');
+    document.getElementById('resume-title').textContent = last.title;
+    document.getElementById('resume-sub').textContent = `Mode: ${last.mode.toUpperCase()} • ${last.date}`;
+  }
+
+  function resumeLastActivity() {
+    const last = JSON.parse(localStorage.getItem('sh_last_activity') || 'null');
+    if (last && last.filterObj) openConfigModal(last.filterObj);
+  }
+
+  function editUserName() {
+    const name = prompt('Enter your name (displayed on Dashboard):', userName);
+    if (name && name.trim()) {
+      userName = name.trim();
+      localStorage.setItem('sh_username', userName);
+      document.getElementById('user-greeting').textContent = `Welcome, ${userName}`;
+    }
+  }
+
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    document.getElementById('theme-btn').textContent = isLight ? '🌙' : '☀️';
+  }
+
+  function toggleDrawer(open) {
+    document.getElementById('drawer').classList.toggle('open', open);
+    document.getElementById('overlay').style.display = open ? 'block' : 'none';
+  }
+
+  function switchTab(tab) {
+    clearInterval(timerId);
+    document.body.classList.toggle('in-test', tab === 'quiz' || tab === 'result');
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(`view-${tab}`).classList.add('active');
+    const navBtn = document.getElementById(`nav-${tab}`);
+    if (navBtn) navBtn.classList.add('active');
+    if (tab === 'saved') renderSaved();
+    if (tab === 'analytics') updateStatsUI();
+    if (tab === 'home') renderResumeCard();
+    window.scrollTo(0, 0);
+  }
+
+  // --- 3-LEVEL HIERARCHICAL EXAM TAXONOMY LOGIC ---
+  function openTaxRoot() {
+    taxLevel = 1;
+    selBoard = null;
+    selExam = null;
+    document.getElementById('exam-search').value = '';
+    switchTab('exams');
+    renderTaxonomy();
+  }
+
+  function taxGoBack() {
+    document.getElementById('exam-search').value = '';
+    if (taxLevel === 3) { taxLevel = 2; selExam = null; }
+    else if (taxLevel === 2) { taxLevel = 1; selBoard = null; }
+    renderTaxonomy();
+  }
+
+  function renderTaxonomy() {
+    const query = document.getElementById('exam-search').value.toLowerCase().trim();
+    const crumbs = document.getElementById('tax-crumbs');
+    const heading = document.getElementById('tax-heading');
+    const subhead = document.getElementById('tax-subheading');
+    const listBox = document.getElementById('tax-list');
+
+    if (taxLevel === 1) {
+      crumbs.style.display = 'none';
+      heading.textContent = 'Choose Your Board';
+      subhead.textContent = 'Step 1 of 3 • Select an examination board';
+      const filtered = EXAM_TAXONOMY.filter(b => b.name.toLowerCase().includes(query) || b.sub.toLowerCase().includes(query));
+      listBox.innerHTML = filtered.map(b => `
+        <div class="board-card ${b.comingSoon ? 'disabled' : ''}" onclick="${b.comingSoon ? "alert('This board is Coming Soon!')" : `selectBoard('${b.id}')`}">
+          <div class="board-left">
+            <div class="board-ico">${b.icon}</div>
+            <div>
+              <div class="board-name">${b.name} ${b.badge ? `<span class="badge badge-${b.badgeType}">${b.badge}</span>` : ''}</div>
+              <div class="board-sub">${b.sub}</div>
+            </div>
+          </div>
+          <span style="color:var(--muted); font-size:18px;">›</span>
+        </div>
+      `).join('');
+    } else if (taxLevel === 2 && selBoard) {
+      crumbs.style.display = 'flex';
+      document.getElementById('crumb-label').textContent = `Boards › ${selBoard.name}`;
+      heading.textContent = selBoard.name;
+      subhead.textContent = 'Step 2 of 3 • Select target examination';
+      const filtered = selBoard.exams.filter(e => e.name.toLowerCase().includes(query) || e.sub.toLowerCase().includes(query));
+      listBox.innerHTML = filtered.map(e => `
+        <div class="board-card ${e.comingSoon ? 'disabled' : ''}" onclick="${e.comingSoon ? "alert('Mock sets for this exam are Coming Soon!')" : `selectExam('${e.id}')`}">
+          <div class="board-left">
+            <div class="board-ico">${e.icon}</div>
+            <div>
+              <div class="board-name">${e.name} ${e.badge ? `<span class="badge badge-${e.badgeType}">${e.badge}</span>` : ''}</div>
+              <div class="board-sub">${e.sub}</div>
+            </div>
+          </div>
+          <span style="color:var(--muted); font-size:18px;">›</span>
+        </div>
+      `).join('');
+    } else if (taxLevel === 3 && selBoard && selExam) {
+      crumbs.style.display = 'flex';
+      document.getElementById('crumb-label').textContent = `${selBoard.id} › ${selExam.name}`;
+      heading.textContent = selExam.name;
+      subhead.textContent = 'Step 3 of 3 • Choose practice bucket';
+      const filtered = EXAM_BUCKETS.filter(bk => bk.name.toLowerCase().includes(query) || bk.sub.toLowerCase().includes(query));
+      listBox.innerHTML = filtered.map(bk => `
+        <div class="board-card" onclick="openConfigModal({ type: 'taxonomy', board: '${selBoard.id}', exam: '${selExam.id}', bucket: '${bk.id}', title: '${selExam.name} — ${bk.name}' })">
+          <div class="board-left">
+            <div class="board-ico">${bk.icon}</div>
+            <div>
+              <div class="board-name">${bk.name} ${bk.badge ? `<span class="badge badge-${bk.badgeType}">${bk.badge}</span>` : ''}</div>
+              <div class="board-sub">${bk.sub}</div>
+            </div>
+          </div>
+          <span style="color:var(--primary); font-weight:700; font-size:13px;">Start ›</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  function selectBoard(boardId) {
+    selBoard = EXAM_TAXONOMY.find(b => b.id === boardId);
+    if (!selBoard) return;
+    taxLevel = 2;
+    document.getElementById('exam-search').value = '';
+    renderTaxonomy();
+  }
+
+  function selectExam(examId) {
+    if (!selBoard) return;
+    selExam = selBoard.exams.find(e => e.id === examId);
+    if (!selExam) return;
+    taxLevel = 3;
+    document.getElementById('exam-search').value = '';
+    renderTaxonomy();
+  }
+
+  // --- PDF NOTES HUB ---
+  function renderPdfs(cat) {
+    const items = cat === 'all' ? PDF_NOTES : PDF_NOTES.filter(p => p.cat === cat);
+    document.getElementById('pdf-list').innerHTML = items.map(p => `
+      <div class="pdf-card">
+        <div>
+          <div class="pdf-meta">${p.cat} • ${p.pages}</div>
+          <div class="pdf-title">${p.title}</div>
+          <div class="pdf-desc">${p.desc}</div>
+        </div>
+        <a href="${p.url}" target="_blank" class="pdf-btn" onclick="if(this.getAttribute('href')==='#add-pdf-link'){event.preventDefault();alert('Replace #add-pdf-link in PDF_NOTES array inside index.html with your Google Drive or Telegram PDF link!');}">Open PDF ↗</a>
+      </div>
+    `).join('');
+  }
+
+  function filterPdfs(cat, btn) {
+    document.querySelectorAll('#pdf-filters .f-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderPdfs(cat);
+  }
+
+  // --- QUESTION POOL RESOLVER (WITH SMART FALLBACK) ---
+  function resolveQuestionPool(filterObj) {
+    if (!filterObj || filterObj.type === 'all') return { pool: [...allQuestions], note: '' };
+    if (filterObj.type === 'subject') {
+      return { pool: allQuestions.filter(q => q._sub === filterObj.subject), note: '' };
+    }
+    if (filterObj.type === 'taxonomy') {
+      // 1. Exact match (board + exam + bucket)
+      let exact = allQuestions.filter(q =>
+        (q.board || '').toUpperCase() === filterObj.board.toUpperCase() &&
+        (q.exam || '').toLowerCase().includes(filterObj.exam.toLowerCase()) &&
+        (q.bucket || '').toLowerCase() === filterObj.bucket.toLowerCase()
+      );
+      if (exact.length) return { pool: exact, note: '' };
+
+      // 2. Exam/Board match
+      let boardMatch = allQuestions.filter(q =>
+        (q.board || '').toUpperCase() === filterObj.board.toUpperCase() ||
+        (q.exam || '').toLowerCase().includes(filterObj.board.toLowerCase())
+      );
+      if (boardMatch.length) return { pool: boardMatch, note: ' • Matched Board Pool' };
+
+      // 3. Graceful fallback to full question bank so new buckets always work
+      return { pool: [...allQuestions], note: ' • General Bank Fallback' };
+    }
+    return { pool: [...allQuestions], note: '' };
+  }
+
+  function openConfigModal(filterObj) {
+    const resolved = resolveQuestionPool(filterObj);
+    if (!resolved.pool.length) return alert('No questions uploaded yet in this bank.');
+    currentFilterObj = filterObj;
+    document.getElementById('modal-title').textContent = filterObj.title;
+    document.getElementById('modal-avail').textContent = `Available: ${resolved.pool.length} Questions${resolved.note}`;
+    document.getElementById('config-modal').classList.add('open');
+  }
+
+  function closeModal() { document.getElementById('config-modal').classList.remove('open'); }
+
+  function selectCfg(type, val, btn) {
+    if (type === 'count') {
+      cfgCount = val;
+      document.querySelectorAll('#cfg-count-group .cfg-pill').forEach(p => p.classList.remove('active'));
+    } else {
+      cfgNeg = val;
+      document.querySelectorAll('#cfg-neg-group .cfg-pill').forEach(p => p.classList.remove('active'));
+    }
+    btn.classList.add('active');
+  }
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startQuiz(mode) {
+    closeModal();
+    quizMode = mode;
+
+    // Save to Resume / Continue Learning
+    localStorage.setItem('sh_last_activity', JSON.stringify({
+      title: currentFilterObj.title,
+      filterObj: currentFilterObj,
+      mode: mode,
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+    }));
+
+    const resolved = resolveQuestionPool(currentFilterObj);
+    const pool = shuffleArray(resolved.pool);
+    activeQs = (cfgCount === 'all') ? pool : pool.slice(0, Math.min(cfgCount, pool.length));
+
+    curIdx = 0;
+    answers = new Array(activeQs.length).fill(null);
+    visited = new Array(activeQs.length).fill(false);
+    markedReview = new Array(activeQs.length).fill(false);
+    visited[0] = true;
+
+    document.getElementById('quiz-title').textContent = currentFilterObj.title;
+    switchTab('quiz');
+
+    const timerEl = document.getElementById('q-timer');
+    timerEl.classList.remove('danger');
+
+    if (mode === 'exam') {
+      totalTimeSec = activeQs.length * 45;
+      timerSec = totalTimeSec;
+      updateTimerText();
+      timerId = setInterval(() => {
+        timerSec--;
+        updateTimerText();
+        if (timerSec <= 30) timerEl.classList.add('danger');
+        if (timerSec <= 0) finishQuiz();
+      }, 1000);
+    } else {
+      totalTimeSec = 0;
+      timerSec = 0;
+      timerEl.textContent = 'Practice Mode';
+      timerId = setInterval(() => { timerSec++; }, 1000);
+    }
+    renderQ();
+  }
+
+  function updateTimerText() {
+    const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const s = String(timerSec % 60).padStart(2, '0');
+    document.getElementById('q-timer').textContent = `⏱ ${m}:${s}`;
+  }
+
+  function renderQ() {
+    visited[curIdx] = true;
+    const q = activeQs[curIdx];
+    document.getElementById('q-progress').textContent = `Q ${curIdx + 1} / ${activeQs.length}`;
+    document.getElementById('q-exam-tag').textContent = q.exam || 'PYQ';
+    document.getElementById('q-text').textContent = getTxt(q.q);
+    document.getElementById('bookmark-btn').textContent = savedIds.includes(q.id) ? '★ Saved' : '☆ Save';
+
+    document.getElementById('q-palette').innerHTML = activeQs.map((_, i) => {
+      let cls = 'p-dot';
+      if (markedReview[i]) cls += ' rev';
+      else if (answers[i] !== null) cls += ' ans';
+      else if (visited[i]) cls += ' visited';
+      if (i === curIdx) cls += ' cur';
+      return `<button class="${cls}" onclick="curIdx=${i};renderQ()">${i + 1}</button>`;
+    }).join('');
+
+    const tags = ['A', 'B', 'C', 'D'];
+    const picked = answers[curIdx];
+    const opts = getOpts(q.options);
+    document.getElementById('q-options').innerHTML = opts.map((opt, i) => {
+      let cls = 'opt';
+      if (picked !== null) {
+        if (quizMode === 'practice') {
+          if (i === q.correct) cls += ' ok';
+          else if (i === picked) cls += ' bad';
+        } else if (i === picked) cls += ' sel';
+      }
+      return `<button class="${cls}" onclick="pickOpt(${i})"><span class="opt-badge">${tags[i]}</span><span>${opt}</span></button>`;
+    }).join('');
+
+    const expBox = document.getElementById('q-exp');
+    if (quizMode === 'practice' && picked !== null) {
+      expBox.style.display = 'block';
+      expBox.innerHTML = `<strong>Explanation:</strong> ${getTxt(q.explanation) || 'No explanation provided.'}`;
+    } else {
+      expBox.style.display = 'none';
+    }
+  }
+
+  function pickOpt(i) {
+    if (quizMode === 'practice' && answers[curIdx] !== null) return;
+    if (answers[curIdx] === null) {
+      stats.attempted++;
+      if (i === activeQs[curIdx].correct) stats.correct++;
+      localStorage.setItem('sh_stats', JSON.stringify(stats));
+    }
+    answers[curIdx] = i;
+    markedReview[curIdx] = false;
+    renderQ();
+  }
+
+  function clearResponse() {
+    answers[curIdx] = null;
+    markedReview[curIdx] = false;
+    renderQ();
+  }
+
+  function markReviewNext() {
+    markedReview[curIdx] = true;
+    if (curIdx < activeQs.length - 1) curIdx++;
+    renderQ();
+  }
+
+  function navQ(dir) {
+    const next = curIdx + dir;
+    if (next >= 0 && next < activeQs.length) { curIdx = next; renderQ(); }
+  }
+
+  function finishQuiz() {
+    clearInterval(timerId);
+    let ok = 0, bad = 0, skip = 0;
+    lastResultData = activeQs.map((q, i) => {
+      const picked = answers[i];
+      let status = 'skip';
+      if (picked === null) skip++;
+      else if (picked === q.correct) { ok++; status = 'correct'; }
+      else { bad++; status = 'wrong'; }
+      return { q, picked, status };
+    });
+
+    const neg = quizMode === 'exam' ? cfgNeg : 0;
+    const score = (ok * 1 - bad * neg).toFixed(2);
+    const attempted = ok + bad;
+    const acc = attempted ? Math.round((ok / attempted) * 100) : 0;
+    const spent = quizMode === 'exam' ? (totalTimeSec - timerSec) : timerSec;
+    const timeStr = `${String(Math.floor(spent / 60)).padStart(2, '0')}:${String(spent % 60).padStart(2, '0')}`;
+
+    testHistory.unshift({
+      title: currentFilterObj.title,
+      score: `${score}/${activeQs.length}`,
+      acc: `${acc}%`,
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+    });
+    localStorage.setItem('sh_history', JSON.stringify(testHistory.slice(0, 15)));
+
+    document.getElementById('res-test-name').textContent = `${currentFilterObj.title} (${quizMode.toUpperCase()})`;
+    document.getElementById('res-score').textContent = `${score} / ${activeQs.length}`;
+    document.getElementById('res-sub-info').textContent = `Accuracy: ${acc}% • Time Taken: ${timeStr} • Neg: -${neg}`;
+    document.getElementById('r-ok').textContent = ok;
+    document.getElementById('r-bad').textContent = bad;
+    document.getElementById('r-skip').textContent = skip;
+    document.getElementById('r-acc').textContent = `${acc}%`;
+
+    renderSolutions('all');
+    switchTab('result');
+  }
+
+  function renderSolutions(filter) {
+    const list = filter === 'all' ? lastResultData : lastResultData.filter(item => item.status === filter);
+    const box = document.getElementById('solutions-list');
+    if (!list.length) {
+      box.innerHTML = `<p style="color:var(--muted); font-size:13px; padding:10px 0;">No questions in this filter category.</p>`;
+      return;
+    }
+    box.innerHTML = list.map((item, idx) => {
+      const badgeColor = item.status === 'correct' ? 'var(--green)' : (item.status === 'wrong' ? 'var(--red)' : 'var(--muted)');
+      const badgeText = item.status === 'correct' ? 'Correct (+1)' : (item.status === 'wrong' ? 'Wrong' : 'Skipped');
+      const opts = getOpts(item.q.options);
+      const userAns = item.picked !== null ? opts[item.picked] : 'Not Attempted';
+      return `
+        <div class="sol-card">
+          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-bottom:6px;">
+            <span style="color:var(--muted);">Question ${idx + 1}</span>
+            <span style="color:${badgeColor};">${badgeText}</span>
+          </div>
+          <div style="font-size:14px; font-weight:600; margin-bottom:8px; line-height:1.45;">${getTxt(item.q.q)}</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">
+            Your Ans: <strong style="color:var(--text);">${userAns}</strong> • Right Ans: <strong style="color:var(--green);">${opts[item.q.correct]}</strong>
+          </div>
+          <div style="font-size:12px; background:var(--surface-2); padding:9px; border-radius:8px; color:var(--muted); line-height:1.45;">
+            <strong>Explanation:</strong> ${getTxt(item.q.explanation) || 'N/A'}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterSolutions(type, btn) {
+    document.querySelectorAll('#view-result .f-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderSolutions(type);
+  }
+
+  function exitQuiz() {
+    if (confirm('Exit current test? Progress will not be scored.')) switchTab('home');
+  }
+
+  function renderSaved() {
+    const box = document.getElementById('saved-list');
+    const items = allQuestions.filter(q => savedIds.includes(q.id));
+    if (!items.length) {
+      box.innerHTML = '<p style="color:var(--muted); font-size:13px;">No saved questions yet. Tap "☆ Save" during any quiz to bookmark.</p>';
+      return;
+    }
+    box.innerHTML = items.map(q => {
+      const opts = getOpts(q.options);
+      return `
+        <div class="sol-card">
+          <div style="font-size:14px; font-weight:600; margin-bottom:6px;">${getTxt(q.q)}</div>
+          <div style="font-size:12px; color:var(--green); margin-bottom:4px;">Answer: ${opts[q.correct]}</div>
+          <div style="font-size:12px; color:var(--muted);">${getTxt(q.explanation) || ''}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updateStatsUI() {
+    document.getElementById('stat-att').textContent = stats.attempted;
+    const acc = stats.attempted ? Math.round((stats.correct / stats.attempted) * 100) : 0;
+    document.getElementById('stat-acc').textContent = `${acc}%`;
+    document.getElementById('drawer-saved').textContent = savedIds.length;
+
+    const hBox = document.getElementById('history-list');
+    if (!testHistory.length) {
+      hBox.innerHTML = '<p style="color:var(--muted); font-size:13px;">No mock tests completed yet.</p>';
+    } else {
+      hBox.innerHTML = testHistory.map(h => `
+        <div class="hist-item">
+          <div>
+            <strong style="font-size:13.5px; display:block;">${h.title}</strong>
+            <span style="font-size:11px; color:var(--muted);">${h.date} • Accuracy: ${h.acc}</span>
+          </div>
+          <strong style="color:var(--primary); font-size:14px;">${h.score}</strong>
+        </div>
+      `).join('');
+    }
+  }
+
+  function resetStats() {
+    if (confirm('Delete all saved bookmarks, activity history, and stats?')) {
+      localStorage.clear();
+      savedIds = [];
+      stats = { attempted: 0, correct: 0 };
+      testHistory = [];
+      renderResumeCard();
+      updateStatsUI();
+      alert('All local app data cleared.');
+    }
+  }
+
+  initApp();
+</script>
+</body>
+</html>
