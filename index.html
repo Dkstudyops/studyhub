@@ -47,7 +47,7 @@
     body.in-test .ticker-bar { display: none; }
     .ticker-label { background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px; flex-shrink: 0; letter-spacing: 0.4px; }
     .ticker-track { overflow: hidden; white-space: nowrap; width: 100%; }
-    .ticker-content { display: inline-block; padding-left: 100%; animation: tickerScroll 22s linear infinite; }
+    .ticker-content { display: inline-block; padding-left: 100%; animation: tickerScroll 24s linear infinite; }
     .ticker-content:hover { animation-play-state: paused; }
     .ticker-item { margin-right: 36px; color: var(--text); }
     .ticker-new { color: var(--green); font-weight: 700; font-size: 10px; margin-right: 4px; }
@@ -55,9 +55,10 @@
 
     /* Slide-out Drawer */
     .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 40; backdrop-filter: blur(2px); }
-    .drawer { position: fixed; top: 0; right: -280px; width: 270px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); z-index: 50; padding: 20px 16px; transition: 0.25s ease; display: flex; flex-direction: column; }
+    .drawer { position: fixed; top: 0; right: -285px; width: 275px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); z-index: 50; padding: 18px 15px; transition: 0.25s ease; display: flex; flex-direction: column; overflow-y: auto; }
     .drawer.open { right: 0; }
-    .drawer-item { padding: 12px; border-radius: 10px; background: var(--surface-2); margin-bottom: 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); font-weight: 500; }
+    .drawer-item { padding: 11px 12px; border-radius: 10px; background: var(--surface-2); margin-bottom: 8px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); font-weight: 500; }
+    .drawer-item:hover { border-color: var(--primary); }
 
     /* Views */
     .view { display: none; padding: 16px; animation: fadeIn 0.2s ease; }
@@ -86,7 +87,7 @@
     /* Bento Grid */
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sec-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
-    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
     .bento-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; cursor: pointer; transition: 0.15s; position: relative; }
     .bento-card:hover { border-color: var(--primary); }
     .bento-card:active { transform: scale(0.98); }
@@ -121,6 +122,26 @@
     .pdf-desc { font-size: 12px; color: var(--muted); }
     .pdf-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; text-decoration: none; flex-shrink: 0; }
     .pdf-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Subject Analytics & Weak-Area Detector */
+    .focus-card { display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; justify-content: space-between; align-items: center; gap: 12px; }
+    .focus-card.show { display: flex; }
+    .focus-tag { font-size: 10px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 0.5px; }
+    .focus-title { font-size: 15px; font-weight: 700; margin-top: 2px; text-transform: capitalize; }
+    .focus-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .focus-btn { background: var(--red); color: #fff; border: none; padding: 8px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .sub-bar-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; }
+    .sub-bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 7px; text-transform: capitalize; }
+    .prog-track { width: 100%; height: 8px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 6px; transition: width 0.4s ease; }
+
+    /* Answer Key Calculator */
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .calc-area { width: 100%; min-height: 115px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 12px; font-family: monospace; resize: vertical; outline: none; margin-top: 8px; }
+    .calc-area:focus { border-color: var(--primary); }
+    .file-drop { display: flex; justify-content: space-between; align-items: center; background: var(--surface-2); border: 1px dashed var(--primary); padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-size: 12px; cursor: pointer; }
+    .calc-res-card { display: none; background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid var(--primary); border-radius: 14px; padding: 18px 14px; text-align: center; margin-bottom: 16px; color: #fff; }
+    .calc-res-card.show { display: block; }
 
     /* Modals & Manual Marking Inputs */
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 60; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); overflow-y: auto; }
@@ -189,8 +210,9 @@
     .rep-note { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12.5px; margin-top: 10px; outline: none; }
 
     /* Scorecard & History */
-    .res-hero { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid var(--border); color: #fff; padding: 22px 16px; border-radius: 16px; text-align: center; margin-bottom: 16px; }
+    .res-hero { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid var(--border); color: #fff; padding: 20px 16px; border-radius: 16px; text-align: center; margin-bottom: 16px; }
     .res-score { font-size: 36px; font-weight: 800; color: #38bdf8; margin: 6px 0; }
+    .share-score-btn { margin-top: 12px; background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; text-align: center; }
     .res-stat { background: var(--surface); border: 1px solid var(--border); padding: 10px 6px; border-radius: 10px; }
     .res-stat strong { font-size: 16px; display: block; }
@@ -215,7 +237,7 @@
       <div class="logo-box">S</div>
       <div>
         <div class="brand-title">StudyHub Pro</div>
-        <span class="brand-ver">v3.2 • Bilingual & Custom Marking</span>
+        <span class="brand-ver">v4.0 • Complete Exam Suite</span>
       </div>
     </div>
     <div class="top-actions">
@@ -236,13 +258,20 @@
   <!-- SLIDE MENU DRAWER -->
   <div class="drawer-overlay" id="overlay" onclick="toggleDrawer(false)"></div>
   <div class="drawer" id="drawer">
-    <h3 style="margin-bottom: 14px; font-size: 16px;">StudyHub Menu</h3>
+    <h3 style="margin-bottom: 12px; font-size: 16px;">StudyHub Menu</h3>
     <div class="drawer-item" onclick="editUserName(); toggleDrawer(false)"><span>👤 Edit Aspirant Name</span><span>✏️</span></div>
     <div class="drawer-item" onclick="toggleLang(); toggleDrawer(false)"><span>🌐 Language (EN / हिंदी)</span><strong id="drawer-lang">EN</strong></div>
     <div class="drawer-item" onclick="openTaxRoot(); toggleDrawer(false)"><span>🎯 3-Level Exam Explorer</span><span>→</span></div>
-    <div class="drawer-item" onclick="switchTab('notes'); toggleDrawer(false)"><span>📄 Notes & PDF Hub</span><span>NEW</span></div>
+    <div class="drawer-item" onclick="switchTab('calc'); toggleDrawer(false)"><span>🧮 Answer Key Calculator</span><span class="badge badge-new">NEW</span></div>
+    <div class="drawer-item" onclick="switchTab('notes'); toggleDrawer(false)"><span>📄 Notes & PDF Hub</span><span>→</span></div>
     <div class="drawer-item" onclick="switchTab('saved'); toggleDrawer(false)"><span>⭐ Bookmarked Questions</span><strong id="drawer-saved">0</strong></div>
-    <div class="drawer-item" onclick="switchTab('analytics'); toggleDrawer(false)"><span>📊 Scorecard History</span><span>→</span></div>
+    <div class="drawer-item" onclick="switchTab('analytics'); toggleDrawer(false)"><span>📊 Weak-Area & Stats</span><span>→</span></div>
+
+    <div style="font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; margin: 10px 0 6px;">Backup & Data</div>
+    <div class="drawer-item" onclick="exportProgress()"><span>💾 Export Progress (.json)</span><span>↓</span></div>
+    <div class="drawer-item" onclick="document.getElementById('import-file').click()"><span>📥 Restore Backup (.json)</span><span>↑</span></div>
+    <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importProgress(event)" />
+
     <div class="drawer-item" onclick="resetStats()" style="color: var(--red); margin-top: auto;"><span>🗑️ Reset All App Data</span><span>!</span></div>
   </div>
 
@@ -296,10 +325,10 @@
         <h4>Science</h4>
         <span id="cnt-science">0 Questions</span>
       </div>
-      <div class="bento-card" onclick="switchTab('notes')">
-        <div class="bento-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">📄</div>
-        <h4>Notes & PDFs</h4>
-        <span>Formula & GK Capsules</span>
+      <div class="bento-card" onclick="switchTab('calc')">
+        <div class="bento-icon" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">🧮</div>
+        <h4>Answer Key Calc</h4>
+        <span>SSC / RRB Marks Parser</span>
       </div>
     </div>
   </div>
@@ -345,13 +374,24 @@
     <div id="saved-list"></div>
   </div>
 
-  <!-- VIEW 5: ANALYTICS & TEST HISTORY -->
+  <!-- VIEW 5: ANALYTICS, SUBJECT ACCURACY & WEAK-AREA DETECTOR -->
   <div class="view" id="view-analytics">
     <div class="greet" style="margin-bottom: 14px;">
       <h2>Performance Analytics</h2>
-      <p>Lifetime stats & recent test scorecards</p>
+      <p>Subject accuracy breakdown & weak-area detector</p>
     </div>
-    <div class="bento-grid">
+
+    <!-- WEAK AREA DETECTOR BANNER -->
+    <div class="focus-card" id="focus-card">
+      <div>
+        <div class="focus-tag">🎯 Weak-Area Focus Detector</div>
+        <div class="focus-title" id="focus-sub-name">Polity (45% Accuracy)</div>
+        <div class="focus-sub">Lowest accuracy topic — needs targeted revision</div>
+      </div>
+      <button class="focus-btn" id="focus-practice-btn">Practice →</button>
+    </div>
+
+    <div class="bento-grid" style="margin-bottom:16px;">
       <div class="bento-card">
         <span style="font-size:11px;">QUESTIONS SOLVED</span>
         <h2 id="stat-att" style="margin-top:6px; color: var(--primary);">0</h2>
@@ -361,11 +401,65 @@
         <h2 id="stat-acc" style="margin-top:6px; color: var(--green);">0%</h2>
       </div>
     </div>
+
+    <div class="sec-head"><span class="sec-title">Subject-Wise Accuracy</span></div>
+    <div id="subject-bars" style="margin-bottom:18px;"></div>
+
     <div class="sec-head"><span class="sec-title">Recent Mock Scorecards</span></div>
     <div id="history-list"></div>
   </div>
 
-  <!-- VIEW 6: ACTIVE CBT QUIZ ENGINE -->
+  <!-- VIEW 6: CLIENT-SIDE ANSWER KEY MARKS CALCULATOR -->
+  <div class="view" id="view-calc">
+    <div class="greet" style="margin-bottom: 12px;">
+      <h2>Answer Key Marks Calculator</h2>
+      <p>100% Client-Side SSC / RRB / TCS iON HTML Response Parser</p>
+    </div>
+
+    <div class="calc-box">
+      <span class="cfg-label" style="margin-top:0;">1. Select Exam Marking Scheme</span>
+      <div class="pill-group" id="calc-scheme-group">
+        <button class="cfg-pill active" onclick="selectCalcScheme(2, 0.5, this, false)">SSC Tier-1 (+2 / -0.50)</button>
+        <button class="cfg-pill" onclick="selectCalcScheme(3, 1, this, false)">SSC Mains (+3 / -1)</button>
+        <button class="cfg-pill" onclick="selectCalcScheme(1, 0.33, this, false)">RRB / BPSC (+1 / -0.33)</button>
+        <button class="cfg-pill" onclick="selectCalcScheme(1, 0.25, this, true)">⚙️ Custom</button>
+      </div>
+      <div class="manual-box" id="calc-manual-box">
+        <div class="m-field"><label>Right (+)</label><input type="number" id="calc-pos" value="1" step="0.25" /></div>
+        <div class="m-field"><label>Wrong (-)</label><input type="number" id="calc-neg" value="0.25" step="0.01" /></div>
+      </div>
+
+      <span class="cfg-label">2. Upload Response Sheet (.html) or Paste Source</span>
+      <label class="file-drop">
+        <span>📂 Choose saved Answer Key `.html` file</span>
+        <strong style="color:var(--primary);">Browse</strong>
+        <input type="file" accept=".html,.htm,.txt" style="display:none;" onchange="loadAnswerKeyFile(event)" />
+      </label>
+
+      <textarea class="calc-area" id="calc-html-input" placeholder="Paste the HTML source code of your SSC / RRB response sheet here..."></textarea>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-pri" style="flex:2;" onclick="calculateAnswerKey()">Calculate Raw Score</button>
+        <button class="btn btn-sec" style="flex:1;" onclick="loadDemoResponseHtml()">Load Demo</button>
+      </div>
+    </div>
+
+    <!-- CALCULATOR OUTPUT -->
+    <div class="calc-res-card" id="calc-res-card">
+      <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">CALCULATED RAW SCORE</div>
+      <div class="res-score" id="calc-raw-score">0.00</div>
+      <div style="font-size:12px; color:#cbd5e1;" id="calc-sub-summary">Total: 0 • Attempted: 0 • Accuracy: 0%</div>
+      <div class="res-grid" style="margin-top:14px; margin-bottom:0; color:var(--text);">
+        <div class="res-stat"><strong style="color:var(--green);" id="c-right">0</strong><span>Right</span></div>
+        <div class="res-stat"><strong style="color:var(--red);" id="c-wrong">0</strong><span>Wrong</span></div>
+        <div class="res-stat"><strong style="color:var(--muted);" id="c-skip">0</strong><span>Skipped</span></div>
+        <div class="res-stat"><strong style="color:var(--amber);" id="c-neg-marks">0</strong><span>Deducted</span></div>
+      </div>
+    </div>
+    <div id="calc-breakdown"></div>
+  </div>
+
+  <!-- VIEW 7: ACTIVE CBT QUIZ ENGINE -->
   <div class="view" id="view-quiz">
     <div class="q-topbar">
       <button class="btn btn-sec" style="padding:6px 10px;" onclick="exitQuiz()">← Exit</button>
@@ -413,12 +507,13 @@
     </div>
   </div>
 
-  <!-- VIEW 7: POST-EXAM RESULT & SOLUTIONS -->
+  <!-- VIEW 8: POST-EXAM RESULT & SOLUTIONS -->
   <div class="view" id="view-result">
     <div class="res-hero">
       <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;" id="res-test-name">TEST SCORECARD</div>
       <div class="res-score" id="res-score">0.00</div>
       <div style="font-size:12px; color:#cbd5e1;" id="res-sub-info">Accuracy: 0% • Time: 00:00</div>
+      <button class="share-score-btn" onclick="shareScorecard()">📤 Share Scorecard</button>
     </div>
 
     <div class="res-grid">
@@ -467,7 +562,6 @@
       <button class="cfg-pill" onclick="selectScheme(1, 0.25, this, true)">⚙️ Manual (State)</button>
     </div>
 
-    <!-- MANUAL POSITIVE / NEGATIVE INPUTS -->
     <div class="manual-box" id="manual-scheme-box">
       <div class="m-field">
         <label>Right Answer (+ Marks)</label>
@@ -533,17 +627,16 @@
 
 <script>
   const bank = window.QUESTION_BANK || { history: [], polity: [], science: [] };
-  const tagSub = (arr, sub) => (arr || []).map(item => ({ ...item, _sub: item.subject || sub }));
+  const tagSub = (arr, sub) => (arr || []).map(item => ({ ...item, _sub: (item.subject || sub).toLowerCase() }));
   const allQuestions = [
     ...tagSub(bank.history, 'history'),
     ...tagSub(bank.polity, 'polity'),
     ...tagSub(bank.science, 'science')
   ];
 
-  // Optional: Add your WhatsApp number with country code (e.g. "919876543210") to receive direct reports
   const ADMIN_WHATSAPP = "";
 
-  // Bilingual Helpers (Seamless fallback if Hindi/English translation is missing)
+  // Bilingual Helpers
   let appLang = localStorage.getItem('sh_lang') || 'en';
   function getTxt(val) {
     if (!val) return '';
@@ -575,14 +668,14 @@
     if (document.getElementById('view-saved').classList.contains('active')) renderSaved();
   }
 
-  // 1. ANNOUNCEMENTS TICKER DATA
+  // Announcements Ticker
   const ANNOUNCEMENTS = [
-    { tag: "NEW", text: "SSC (+2 / -0.50), RRB/BPSC (+1 / -0.33) & Manual State Marking added!" },
-    { tag: "NEW", text: "Instant EN / हिंदी Bilingual Toggle & Question Error Reporting live." },
-    { tag: "TIP", text: "Select 'Manual (State)' in Configure Test to set +1/-0.25 or +4/-1 schemes." }
+    { tag: "NEW", text: "SSC / RRB Answer Key Marks Calculator & Weak-Area Detector are live!" },
+    { tag: "NEW", text: "Export & Restore your progress anytime via JSON Backup in Menu." },
+    { tag: "TIP", text: "Use EN → हिंदी toggle during live CBT tests for instant translation." }
   ];
 
-  // 2. 3-LEVEL HIERARCHICAL EXAM TAXONOMY
+  // 3-Level Exam Taxonomy
   const EXAM_TAXONOMY = [
     {
       id: "SSC",
@@ -641,7 +734,7 @@
     { id: "top", name: "Top Expected Questions", sub: "High-yield repeated exam questions", icon: "🔥", badge: "NEW", badgeType: "new" }
   ];
 
-  // 3. PDF NOTES HUB DATA
+  // PDF Notes Hub
   const PDF_NOTES = [
     { cat: "Maths", title: "Complete Geometry & Mensuration Formula Sheet", desc: "All 2D/3D theorems & shortcut identities for SSC CGL/CHSL.", pages: "14 Pages", url: "#add-pdf-link" },
     { cat: "GS", title: "Ancient & Modern Indian History Timeline", desc: "Chronological NCERT summary from Indus Valley to 1947.", pages: "22 Pages", url: "#add-pdf-link" },
@@ -652,13 +745,15 @@
   let taxLevel = 1, selBoard = null, selExam = null;
   let currentFilterObj = { type: 'all', title: 'All-India Mixed Mock' };
   let quizMode = 'practice', cfgCount = 'all', cfgPos = 1, cfgNeg = 0.33;
-  let activePos = 1, activeNeg = 0.33;
+  let activePos = 1, activeNeg = 0.33, lastShareText = '';
+  let calcPos = 2, calcNeg = 0.5;
   let activeQs = [], curIdx = 0, answers = [], visited = [], markedReview = [];
   let totalTimeSec = 0, timerSec = 0, timerId = null, lastResultData = [], currentSolFilter = 'all';
   let selectedReportIssue = 'Wrong Answer Key';
 
   let savedIds = JSON.parse(localStorage.getItem('sh_saved') || '[]');
   let stats = JSON.parse(localStorage.getItem('sh_stats') || '{"attempted":0,"correct":0}');
+  let subStats = JSON.parse(localStorage.getItem('sh_sub_stats') || '{}');
   let testHistory = JSON.parse(localStorage.getItem('sh_history') || '[]');
   let userName = localStorage.getItem('sh_username') || 'Aspirant';
 
@@ -667,7 +762,7 @@
     document.getElementById('cnt-history').textContent = `${(bank.history || []).length} Questions`;
     document.getElementById('cnt-polity').textContent = `${(bank.polity || []).length} Questions`;
     document.getElementById('cnt-science').textContent = `${(bank.science || []).length} Questions`;
-    document.getElementById('total-bank-stat').textContent = `${allQuestions.length} Total Questions Ready • Bilingual Engine`;
+    document.getElementById('total-bank-stat').textContent = `${allQuestions.length} Total Questions Ready • Bilingual Suite`;
 
     document.getElementById('ticker-content').innerHTML = ANNOUNCEMENTS.map(a =>
       `<span class="ticker-item"><span class="ticker-new">[${a.tag}]</span>${a.text}</span>`
@@ -1028,10 +1123,19 @@
 
   function pickOpt(i) {
     if (quizMode === 'practice' && answers[curIdx] !== null) return;
+    const q = activeQs[curIdx];
     if (answers[curIdx] === null) {
       stats.attempted++;
-      if (i === activeQs[curIdx].correct) stats.correct++;
+      const isRight = (i === q.correct);
+      if (isRight) stats.correct++;
       localStorage.setItem('sh_stats', JSON.stringify(stats));
+
+      // Subject-wise accuracy tracking
+      const subKey = q._sub || 'general';
+      if (!subStats[subKey]) subStats[subKey] = { attempted: 0, correct: 0 };
+      subStats[subKey].attempted++;
+      if (isRight) subStats[subKey].correct++;
+      localStorage.setItem('sh_sub_stats', JSON.stringify(subStats));
     }
     answers[curIdx] = i;
     markedReview[curIdx] = false;
@@ -1064,9 +1168,7 @@
     document.getElementById('report-modal').classList.add('open');
   }
 
-  function closeReportModal() {
-    document.getElementById('report-modal').classList.remove('open');
-  }
+  function closeReportModal() { document.getElementById('report-modal').classList.remove('open'); }
 
   function selectRepType(issue, btn) {
     selectedReportIssue = issue;
@@ -1085,7 +1187,7 @@
       window.open(base + encodeURIComponent(reportMsg), '_blank');
     } else {
       navigator.clipboard.writeText(reportMsg).then(() => {
-        alert('Error report copied to clipboard! You can paste it in Telegram or WhatsApp.');
+        alert('Error report copied to clipboard!');
       });
     }
   }
@@ -1120,6 +1222,8 @@
     });
     localStorage.setItem('sh_history', JSON.stringify(testHistory.slice(0, 15)));
 
+    lastShareText = `🏆 *StudyHub Pro Scorecard*\n👤 Aspirant: ${userName}\n📘 Test: ${currentFilterObj.title}\n🎯 Score: *${score} / ${maxScore}* (${acc}% Accuracy)\n✅ Correct: ${ok} | ❌ Wrong: ${bad} | ⏭ Skipped: ${skip}\n🔗 Practice here: ${window.location.href}`;
+
     document.getElementById('res-test-name').textContent = `${currentFilterObj.title} (${quizMode.toUpperCase()})`;
     document.getElementById('res-score').textContent = `${score} / ${maxScore}`;
     document.getElementById('res-sub-info').textContent = `Accuracy: ${acc}% • Time: ${timeStr} • Scheme: +${activePos} / -${activeNeg}`;
@@ -1132,6 +1236,17 @@
     document.querySelectorAll('#view-result .f-chip').forEach((c, idx) => c.classList.toggle('active', idx === 0));
     renderSolutions('all');
     switchTab('result');
+  }
+
+  function shareScorecard() {
+    if (!lastShareText) return;
+    if (navigator.share) {
+      navigator.share({ title: 'StudyHub Pro Scorecard', text: lastShareText }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(lastShareText).then(() => {
+        alert('Scorecard copied to clipboard! Paste it on WhatsApp or Telegram to share.');
+      });
+    }
   }
 
   function renderSolutions(filter) {
@@ -1194,11 +1309,50 @@
     }).join('');
   }
 
+  // --- SUBJECT ANALYTICS, WEAK-AREA DETECTOR & BACKUP ---
   function updateStatsUI() {
     document.getElementById('stat-att').textContent = stats.attempted;
     const acc = stats.attempted ? Math.round((stats.correct / stats.attempted) * 100) : 0;
     document.getElementById('stat-acc').textContent = `${acc}%`;
     document.getElementById('drawer-saved').textContent = savedIds.length;
+
+    // Render Subject Bars & Detect Weakest Subject
+    const subKeys = Array.from(new Set(['history', 'polity', 'science', ...Object.keys(subStats)]));
+    const subBox = document.getElementById('subject-bars');
+    let weakestSub = null, lowestAcc = 101;
+
+    subBox.innerHTML = subKeys.map(key => {
+      const data = subStats[key] || { attempted: 0, correct: 0 };
+      const sAcc = data.attempted ? Math.round((data.correct / data.attempted) * 100) : 0;
+      const barColor = !data.attempted ? 'var(--muted)' : (sAcc >= 70 ? 'var(--green)' : (sAcc >= 45 ? 'var(--amber)' : 'var(--red)'));
+      if (data.attempted > 0 && sAcc < lowestAcc) {
+        lowestAcc = sAcc;
+        weakestSub = key;
+      }
+      return `
+        <div class="sub-bar-card">
+          <div class="sub-bar-top">
+            <span>${key}</span>
+            <span style="color:${barColor};">${data.correct}/${data.attempted} (${sAcc}%)</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill" style="width:${sAcc}%; background:${barColor};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const focusCard = document.getElementById('focus-card');
+    if (weakestSub) {
+      focusCard.classList.add('show');
+      document.getElementById('focus-sub-name').textContent = `${weakestSub} (${lowestAcc}% Accuracy)`;
+      document.getElementById('focus-practice-btn').onclick = () => {
+        const capTitle = weakestSub.charAt(0).toUpperCase() + weakestSub.slice(1) + ' Revision';
+        openConfigModal({ type: 'subject', subject: weakestSub, title: capTitle });
+      };
+    } else {
+      focusCard.classList.remove('show');
+    }
 
     const hBox = document.getElementById('history-list');
     if (!testHistory.length) {
@@ -1216,11 +1370,193 @@
     }
   }
 
+  function exportProgress() {
+    const backup = {
+      app: 'StudyHubPro',
+      exportedAt: new Date().toISOString(),
+      sh_username: userName,
+      sh_streak: localStorage.getItem('sh_streak') || '1',
+      sh_saved: savedIds,
+      sh_stats: stats,
+      sh_sub_stats: subStats,
+      sh_history: testHistory
+    };
+    const jsonStr = JSON.stringify(backup, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `StudyHub_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function importProgress(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (data.app !== 'StudyHubPro') throw new Error('Invalid backup file');
+        if (data.sh_username) { userName = data.sh_username; localStorage.setItem('sh_username', userName); }
+        if (data.sh_streak) localStorage.setItem('sh_streak', data.sh_streak);
+        if (Array.isArray(data.sh_saved)) { savedIds = data.sh_saved; localStorage.setItem('sh_saved', JSON.stringify(savedIds)); }
+        if (data.sh_stats) { stats = data.sh_stats; localStorage.setItem('sh_stats', JSON.stringify(stats)); }
+        if (data.sh_sub_stats) { subStats = data.sh_sub_stats; localStorage.setItem('sh_sub_stats', JSON.stringify(subStats)); }
+        if (Array.isArray(data.sh_history)) { testHistory = data.sh_history; localStorage.setItem('sh_history', JSON.stringify(testHistory)); }
+        initApp();
+        toggleDrawer(false);
+        alert('Progress restored successfully!');
+      } catch (err) {
+        alert('Could not restore backup: Please select a valid StudyHub_Backup .json file.');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  // --- CLIENT-SIDE ANSWER KEY MARKS CALCULATOR ---
+  function selectCalcScheme(pos, neg, btn, isManual) {
+    document.querySelectorAll('#calc-scheme-group .cfg-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const box = document.getElementById('calc-manual-box');
+    if (isManual) {
+      box.classList.add('show');
+    } else {
+      box.classList.remove('show');
+      calcPos = pos;
+      calcNeg = neg;
+    }
+  }
+
+  function loadAnswerKeyFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      document.getElementById('calc-html-input').value = e.target.result;
+      calculateAnswerKey();
+    };
+    reader.readAsText(file);
+  }
+
+  function loadDemoResponseHtml() {
+    document.getElementById('calc-html-input').value = `
+      <div class="question-pnl">
+        <table><tr><td class="rightAns">2. 1764</td></tr></table>
+        <table class="menu-tbl"><tr><td>Chosen Option :</td><td>2</td></tr></table>
+      </div>
+      <div class="question-pnl">
+        <table><tr><td class="rightAns">3. Ampere</td></tr></table>
+        <table class="menu-tbl"><tr><td>Chosen Option :</td><td>1</td></tr></table>
+      </div>
+      <div class="question-pnl">
+        <table><tr><td class="rightAns">1. Article 17</td></tr></table>
+        <table class="menu-tbl"><tr><td>Chosen Option :</td><td>--</td></tr></table>
+      </div>
+      <div class="question-pnl">
+        <table><tr><td class="rightAns">4. Kosi</td></tr></table>
+        <table class="menu-tbl"><tr><td>Chosen Option :</td><td>4</td></tr></table>
+      </div>
+    `;
+    calculateAnswerKey();
+  }
+
+  function calculateAnswerKey() {
+    if (document.getElementById('calc-manual-box').classList.contains('show')) {
+      const p = parseFloat(document.getElementById('calc-pos').value);
+      const n = parseFloat(document.getElementById('calc-neg').value);
+      calcPos = (!isNaN(p) && p > 0) ? p : 1;
+      calcNeg = (!isNaN(n) && n >= 0) ? n : 0;
+    }
+
+    const rawHtml = document.getElementById('calc-html-input').value.trim();
+    if (!rawHtml) return alert('Please upload an Answer Key .html file or paste its HTML source first.');
+
+    const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+    const panels = doc.querySelectorAll('.question-pnl');
+    const parsedItems = [];
+
+    if (panels.length > 0) {
+      panels.forEach((pnl, idx) => {
+        const rightCell = pnl.querySelector('.rightAns');
+        let rightOpt = null;
+        if (rightCell) {
+          const m = rightCell.textContent.trim().match(/^([1-4])/);
+          if (m) rightOpt = m[1];
+        }
+
+        let chosenOpt = '--';
+        const cells = pnl.querySelectorAll('.menu-tbl td, td');
+        for (let i = 0; i < cells.length - 1; i++) {
+          if (cells[i].textContent.toLowerCase().includes('chosen option')) {
+            const val = cells[i + 1].textContent.trim();
+            if (/^[1-4]$/.test(val)) chosenOpt = val;
+            break;
+          }
+        }
+        if (rightOpt) parsedItems.push({ qNo: idx + 1, rightOpt, chosenOpt });
+      });
+    } else {
+      // Fallback Regex parser for pasted text/partial HTML
+      const rightMatches = [...rawHtml.matchAll(/rightAns[^>]*>\s*([1-4])/gi)].map(m => m[1]);
+      const chosenMatches = [...rawHtml.matchAll(/Chosen Option\s*:?\s*(?:<[^>]+>\s*)*([1-4]|--)/gi)].map(m => m[1]);
+      const len = Math.min(rightMatches.length, chosenMatches.length);
+      for (let i = 0; i < len; i++) {
+        parsedItems.push({ qNo: i + 1, rightOpt: rightMatches[i], chosenOpt: chosenMatches[i] });
+      }
+    }
+
+    if (!parsedItems.length) {
+      return alert('Could not detect TCS iON / SSC / RRB response table in the pasted content. Try "Load Demo" to see the supported format.');
+    }
+
+    let right = 0, wrong = 0, skip = 0;
+    const rowsHtml = parsedItems.map(item => {
+      let badge = `<span style="color:var(--muted);">Skipped</span>`;
+      if (item.chosenOpt === '--') {
+        skip++;
+      } else if (item.chosenOpt === item.rightOpt) {
+        right++;
+        badge = `<span style="color:var(--green);">+${calcPos} ✅</span>`;
+      } else {
+        wrong++;
+        badge = `<span style="color:var(--red);">-${calcNeg} ❌</span>`;
+      }
+      return `
+        <div class="hist-item" style="padding:9px 12px;">
+          <span style="font-size:12.5px;"><strong>Q${item.qNo}</strong> • Chosen: <strong>${item.chosenOpt}</strong> | Official Key: <strong style="color:var(--green);">${item.rightOpt}</strong></span>
+          <strong style="font-size:12px;">${badge}</strong>
+        </div>
+      `;
+    }).join('');
+
+    const totalPos = right * calcPos;
+    const totalNeg = wrong * calcNeg;
+    const rawScore = (totalPos - totalNeg).toFixed(2);
+    const maxScore = (parsedItems.length * calcPos).toFixed(0);
+    const attempted = right + wrong;
+    const acc = attempted ? Math.round((right / attempted) * 100) : 0;
+
+    document.getElementById('calc-res-card').classList.add('show');
+    document.getElementById('calc-raw-score').textContent = `${rawScore} / ${maxScore}`;
+    document.getElementById('calc-sub-summary').textContent = `Total: ${parsedItems.length} • Attempted: ${attempted} • Accuracy: ${acc}%`;
+    document.getElementById('c-right').textContent = right;
+    document.getElementById('c-wrong').textContent = wrong;
+    document.getElementById('c-skip').textContent = skip;
+    document.getElementById('c-neg-marks').textContent = `-${totalNeg.toFixed(2)}`;
+    document.getElementById('calc-breakdown').innerHTML = `<div class="sec-head"><span class="sec-title">Question-by-Question Check</span></div>` + rowsHtml;
+  }
+
   function resetStats() {
     if (confirm('Delete all saved bookmarks, activity history, and stats?')) {
       localStorage.clear();
       savedIds = [];
       stats = { attempted: 0, correct: 0 };
+      subStats = {};
       testHistory = [];
       renderResumeCard();
       updateStatsUI();
