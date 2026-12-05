@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyHub — Smart Exam Portal</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --border: #26334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; transition: 0.2s; }
+    .app-wrap { max-width: 600px; margin: 0 auto; min-height: 100vh; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-box { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 16px; }
+    .brand-title { font-size: 16px; font-weight: 700; }
+    .brand-ver { font-size: 10px; color: var(--muted); display: block; }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+
+    .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 40; }
+    .drawer { position: fixed; top: 0; right: -270px; width: 260px; height: 100%; background: var(--surface); border-left: 1px solid var(--border); z-index: 50; padding: 20px 16px; transition: 0.25s; }
+    .drawer.open { right: 0; }
+    .drawer-item { padding: 12px; border-radius: 8px; background: var(--surface-2); margin-bottom: 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border); }
+
+    .view { display: none; padding: 16px; }
+    .view.active { display: block; }
+
+    .greet h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .greet p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .hero-card { background: linear-gradient(135deg, #1d4ed8, #4f46e5); color: #fff; padding: 18px; border-radius: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px var(--primary-glow); }
+    .hero-card h3 { font-size: 16px; margin-bottom: 4px; }
+    .hero-card p { font-size: 12px; opacity: 0.85; }
+    .hero-btn { background: #fff; color: #1d4ed8; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+
+    .sec-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .bento-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; cursor: pointer; transition: 0.15s; }
+    .bento-card:active { transform: scale(0.98); }
+    .bento-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 10px; }
+    .bento-card h4 { font-size: 15px; margin-bottom: 4px; }
+    .bento-card span { font-size: 12px; color: var(--muted); }
+
+    .search-box { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; margin-bottom: 14px; outline: none; }
+    .search-box:focus { border-color: var(--primary); }
+    .board-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .board-left { display: flex; align-items: center; gap: 12px; }
+    .board-ico { width: 42px; height: 42px; border-radius: 10px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+    .board-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .board-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+    .badge-new { background: rgba(16, 185, 129, 0.18); color: var(--green); }
+    .badge-soon { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; width: 100%; max-width: 400px; }
+    .mode-opt { border: 1px solid var(--border); background: var(--surface-2); padding: 14px; border-radius: 10px; margin-top: 10px; cursor: pointer; }
+    .mode-opt h4 { font-size: 14px; color: var(--primary); margin-bottom: 4px; }
+    .mode-opt p { font-size: 12px; color: var(--muted); }
+
+    .q-header { display: flex; justify-content: space-between; align-items: center; background: var(--surface); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px; }
+    .q-timer { font-weight: 700; color: var(--primary); font-size: 14px; }
+    .palette-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .p-dot { min-width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .p-dot.ans { background: var(--green); color: #fff; border-color: var(--green); }
+    .p-dot.cur { border: 2px solid var(--primary); }
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+    .star-btn { background: none; border: 1px solid var(--border); color: var(--amber); padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .q-text { font-size: 15px; line-height: 1.5; font-weight: 600; margin-bottom: 16px; }
+    .opt { width: 100%; text-align: left; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); margin-bottom: 9px; cursor: pointer; font-size: 13px; display: flex; gap: 10px; align-items: center; }
+    .opt.sel { border-color: var(--primary); background: var(--primary-glow); }
+    .opt.ok { border-color: var(--green); background: rgba(16, 185, 129, 0.2); }
+    .opt.bad { border-color: var(--red); background: rgba(239, 68, 68, 0.2); }
+    .exp-box { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--surface-2); border-left: 3px solid var(--primary); font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .q-nav { display: flex; justify-content: space-between; margin-top: 14px; gap: 8px; }
+    .btn { padding: 10px 14px; border-radius: 8px; border: none; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-pri { background: var(--primary); color: #fff; }
+    .btn-sec { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-grn { background: var(--green); color: #fff; }
+
+    .bottom-nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 576px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; display: flex; justify-content: space-around; align-items: center; padding: 8px 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); z-index: 30; }
+    .nav-item { background: none; border: none; color: var(--muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px; }
+    .nav-item.active { color: var(--primary); font-weight: 700; }
+    .nav-center { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; border: none; font-size: 18px; display: flex; align-items: center; justify-content: center; margin-top: -18px; box-shadow: 0 4px 14px var(--primary-glow); cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<div class="app-wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-box">S</div>
+      <div>
+        <div class="brand-title">StudyHub</div>
+        <span class="brand-ver">v1.0 • Modular Engine</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Switch Theme">☀️</button>
+      <button class="icon-btn" onclick="toggleDrawer(true)" title="Menu">☰</button>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="overlay" onclick="toggleDrawer(false)"></div>
+  <div class="drawer" id="drawer">
+    <h3 style="margin-bottom: 14px; font-size: 16px;">Menu & Utilities</h3>
+    <div class="drawer-item"><span>🔥 Practice Streak</span><strong id="streak-val">1 Day</strong></div>
+    <div class="drawer-item" onclick="switchTab('saved'); toggleDrawer(false)"><span>⭐ Bookmarked Qs</span><strong id="drawer-saved">0</strong></div>
+    <div class="drawer-item" onclick="switchTab('analytics'); toggleDrawer(false)"><span>📊 Performance Stats</span><span>→</span></div>
+    <div class="drawer-item" onclick="resetStats()" style="color: var(--red);"><span>🗑️ Reset Progress</span><span>!</span></div>
+  </div>
+
+  <div class="view active" id="view-home">
+    <div class="greet">
+      <h2>Welcome, Aspirant</h2>
+      <p id="total-bank-stat">Loading question bank...</p>
+    </div>
+
+    <div class="hero-card">
+      <div>
+        <h3>Daily Mixed Booster</h3>
+        <p>All subjects combined quick practice set</p>
+      </div>
+      <button class="hero-btn" onclick="openModeModal('all', 'Daily Mixed Booster')">Start Now</button>
+    </div>
+
+    <div class="sec-title">Subject Question Banks</div>
+    <div class="bento-grid">
+      <div class="bento-card" onclick="openModeModal('history', 'Indian History')">
+        <div class="bento-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">🏛️</div>
+        <h4>History</h4>
+        <span id="cnt-history">0 Questions</span>
+      </div>
+      <div class="bento-card" onclick="openModeModal('polity', 'Indian Polity')">
+        <div class="bento-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">⚖️</div>
+        <h4>Polity</h4>
+        <span id="cnt-polity">0 Questions</span>
+      </div>
+      <div class="bento-card" onclick="openModeModal('science', 'General Science')">
+        <div class="bento-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">🧬</div>
+        <h4>Science</h4>
+        <span id="cnt-science">0 Questions</span>
+      </div>
+      <div class="bento-card" onclick="switchTab('exams')">
+        <div class="bento-icon" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">🎯</div>
+        <h4>Exam Boards</h4>
+        <span>SSC, RRB, BPSC...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-exams">
+    <div class="greet">
+      <h2>Choose Your Exam</h2>
+      <p>4 boards • Target-wise mock sets</p>
+    </div>
+    <input type="text" class="search-box" id="exam-search" placeholder="Search boards or exams..." onkeyup="filterBoards()" />
+    <div id="boards-list"></div>
+  </div>
+
+  <div class="view" id="view-saved">
+    <div class="greet">
+      <h2>Saved Questions</h2>
+      <p>Your bookmarked revision list</p>
+    </div>
+    <div id="saved-list"></div>
+  </div>
+
+  <div class="view" id="view-analytics">
+    <div class="greet">
+      <h2>Performance Analytics</h2>
+      <p>Saved locally on your device</p>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card">
+        <span style="font-size:11px;">TOTAL ATTEMPTED</span>
+        <h2 id="stat-att" style="margin-top:6px; color: var(--primary);">0</h2>
+      </div>
+      <div class="bento-card">
+        <span style="font-size:11px;">ACCURACY RATE</span>
+        <h2 id="stat-acc" style="margin-top:6px; color: var(--green);">0%</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-quiz">
+    <div class="q-header">
+      <button class="btn btn-sec" style="padding:5px 10px;" onclick="exitQuiz()">← Exit</button>
+      <strong id="quiz-title" style="font-size:13px;">Mock Test</strong>
+      <div class="q-timer" id="q-timer">Practice</div>
+    </div>
+    <div class="palette-strip" id="q-palette"></div>
+    <div class="q-card">
+      <div class="q-meta">
+        <span id="q-progress">Q 1 / 5</span>
+        <button class="star-btn" id="bookmark-btn" onclick="toggleBookmark()">☆ Save</button>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div id="q-options"></div>
+      <div class="exp-box" id="q-exp"></div>
+      <div class="q-nav">
+        <button class="btn btn-sec" onclick="navQ(-1)">Prev</button>
+        <button class="btn btn-pri" id="next-btn" onclick="navQ(1)">Save & Next</button>
+        <button class="btn btn-grn" onclick="finishQuiz()">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mode-modal">
+  <div class="modal-box">
+    <h3 id="modal-title" style="font-size:16px;">Select Test Mode</h3>
+    <div class="mode-opt" onclick="startQuiz('practice')">
+      <h4>📖 Practice / Learning Mode</h4>
+      <p>No timer pressure. Instant answer check & explanation on click.</p>
+    </div>
+    <div class="mode-opt" onclick="startQuiz('exam')">
+      <h4>⏱️ Real CBT Exam Mode</h4>
+      <p>Countdown timer + Negative marking (+1 / -0.33) + Final scorecard.</p>
+    </div>
+    <button class="btn btn-sec" style="width:100%; margin-top:12px;" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item" id="nav-exams" onclick="switchTab('exams')"><span>📖</span>Exams</button>
+  <button class="nav-item" id="nav-saved" onclick="switchTab('saved')"><span>🔖</span>Saved</button>
+  <button class="nav-center" onclick="switchTab('home')" title="Home">⊞</button>
+  <button class="nav-item" id="nav-analytics" onclick="switchTab('analytics')"><span>📈</span>Stats</button>
+  <button class="nav-item" onclick="toggleDrawer(true)"><span>☰</span>Menu</button>
+</div>
+
+<script src="data/history.js"></script>
+<script src="data/polity.js"></script>
+<script src="data/science.js"></script>
+
+<script>
+  const bank = window.QUESTION_BANK || { history: [], polity: [], science: [] };
+  const allQuestions = [...(bank.history || []), ...(bank.polity || []), ...(bank.science || [])];
+
+  const examBoards = [
+    { name: "SSC EXAMS", sub: "CGL, CHSL, MTS, CPO, Selection Post", icon: "🏛️", badge: "NEW", badgeType: "new", cat: "all" },
+    { name: "RAILWAY EXAMS", sub: "RRB NTPC, Group D, ALP, Technician", icon: "🚆", badge: "", badgeType: "", cat: "science" },
+    { name: "BIHAR STATE EXAMS", sub: "BPSC, BSSC Inter Level, Bihar Police", icon: "📜", badge: "NEW", badgeType: "new", cat: "history" },
+    { name: "DEFENCE & IB", sub: "ACIO, Security Assistant, CDS", icon: "🛡️", badge: "COMING SOON", badgeType: "soon", cat: "none" }
+  ];
+
+  let selectedCat = 'all', selectedTitle = '', quizMode = 'practice';
+  let activeQs = [], curIdx = 0, answers = [], timerSec = 0, timerId = null;
+  let savedIds = JSON.parse(localStorage.getItem('sh_saved') || '[]');
+  let stats = JSON.parse(localStorage.getItem('sh_stats') || '{"attempted":0,"correct":0}');
+
+  function initApp() {
+    document.getElementById('cnt-history').textContent = `${bank.history.length} Questions`;
+    document.getElementById('cnt-polity').textContent = `${bank.polity.length} Questions`;
+    document.getElementById('cnt-science').textContent = `${bank.science.length} Questions`;
+    document.getElementById('total-bank-stat').textContent = `${allQuestions.length} Total Questions Ready • Offline & Online`;
+    renderBoards(examBoards);
+    updateStatsUI();
+  }
+
+  function toggleTheme() { document.body.classList.toggle('light'); }
+  function toggleDrawer(open) {
+    document.getElementById('drawer').classList.toggle('open', open);
+    document.getElementById('overlay').style.display = open ? 'block' : 'none';
+  }
+
+  function switchTab(tab) {
+    clearInterval(timerId);
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(`view-${tab}`).classList.add('active');
+    const navBtn = document.getElementById(`nav-${tab}`);
+    if (navBtn) navBtn.classList.add('active');
+    if (tab === 'saved') renderSaved();
+    if (tab === 'analytics') updateStatsUI();
+  }
+
+  function renderBoards(list) {
+    const box = document.getElementById('boards-list');
+    box.innerHTML = list.map(b => `
+      <div class="board-card" onclick="${b.cat === 'none' ? "alert('Coming Soon!')" : `openModeModal('${b.cat}', '${b.name}')`}">
+        <div class="board-left">
+          <div class="board-ico">${b.icon}</div>
+          <div>
+            <div class="board-name">${b.name} ${b.badge ? `<span class="badge badge-${b.badgeType}">${b.badge}</span>` : ''}</div>
+            <div class="board-sub">${b.sub}</div>
+          </div>
+        </div>
+        <span style="color:var(--muted)">›</span>
+      </div>
+    `).join('');
+  }
+
+  function filterBoards() {
+    const q = document.getElementById('exam-search').value.toLowerCase();
+    renderBoards(examBoards.filter(b => b.name.toLowerCase().includes(q) || b.sub.toLowerCase().includes(q)));
+  }
+
+  function openModeModal(cat, title) {
+    selectedCat = cat; selectedTitle = title;
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('mode-modal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('mode-modal').classList.remove('open'); }
+
+  function startQuiz(mode) {
+    closeModal();
+    quizMode = mode;
+    activeQs = selectedCat === 'all' ? [...allQuestions] : [...(bank[selectedCat] || [])];
+    if (!activeQs.length) return alert('Is section mein abhi questions add nahi kiye gaye hain.');
+    curIdx = 0;
+    answers = new Array(activeQs.length).fill(null);
+    document.getElementById('quiz-title').textContent = selectedTitle;
+    switchTab('quiz');
+
+    if (mode === 'exam') {
+      timerSec = activeQs.length * 60;
+      timerId = setInterval(() => {
+        timerSec--;
+        const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+        const s = String(timerSec % 60).padStart(2, '0');
+        document.getElementById('q-timer').textContent = `${m}:${s}`;
+        if (timerSec <= 0) finishQuiz();
+      }, 1000);
+    } else {
+      document.getElementById('q-timer').textContent = 'Practice Mode';
+    }
+    renderQ();
+  }
+
+  function renderQ() {
+    const q = activeQs[curIdx];
+    document.getElementById('q-progress').textContent = `Question ${curIdx + 1} of ${activeQs.length} • ${q.exam || ''}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('bookmark-btn').textContent = savedIds.includes(q.id) ? '★ Saved' : '☆ Save';
+
+    document.getElementById('q-palette').innerHTML = activeQs.map((_, i) =>
+      `<button class="p-dot ${answers[i] !== null ? 'ans' : ''} ${i === curIdx ? 'cur' : ''}" onclick="curIdx=${i};renderQ()">${i + 1}</button>`
+    ).join('');
+
+    const tags = ['A', 'B', 'C', 'D'];
+    const picked = answers[curIdx];
+    document.getElementById('q-options').innerHTML = q.options.map((opt, i) => {
+      let cls = 'opt';
+      if (picked !== null) {
+        if (quizMode === 'practice') {
+          if (i === q.correct) cls += ' ok';
+          else if (i === picked) cls += ' bad';
+        } else if (i === picked) cls += ' sel';
+      }
+      return `<button class="${cls}" onclick="pickOpt(${i})"><strong>${tags[i]}.</strong> <span>${opt}</span></button>`;
+    }).join('');
+
+    const expBox = document.getElementById('q-exp');
+    if (quizMode === 'practice' && picked !== null) {
+      expBox.style.display = 'block';
+      expBox.innerHTML = `<strong>Explanation:</strong> ${q.explanation}`;
+    } else {
+      expBox.style.display = 'none';
+    }
+  }
+
+  function pickOpt(i) {
+    if (quizMode === 'practice' && answers[curIdx] !== null) return;
+    answers[curIdx] = i;
+    stats.attempted++;
+    if (i === activeQs[curIdx].correct) stats.correct++;
+    localStorage.setItem('sh_stats', JSON.stringify(stats));
+    renderQ();
+  }
+
+  function navQ(dir) {
+    const next = curIdx + dir;
+    if (next >= 0 && next < activeQs.length) { curIdx = next; renderQ(); }
+  }
+
+  function toggleBookmark() {
+    const id = activeQs[curIdx].id;
+    savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+    localStorage.setItem('sh_saved', JSON.stringify(savedIds));
+    renderQ();
+    updateStatsUI();
+  }
+
+  function finishQuiz() {
+    clearInterval(timerId);
+    let ok = 0, bad = 0;
+    activeQs.forEach((q, i) => {
+      if (answers[i] !== null) (answers[i] === q.correct ? ok++ : bad++);
+    });
+    const score = (ok * 1 - bad * 0.33).toFixed(2);
+    alert(`Test Completed!\n\nCorrect: ${ok}\nWrong: ${bad}\nFinal Score: ${score} / ${activeQs.length}`);
+    switchTab('home');
+  }
+
+  function exitQuiz() { if (confirm('Test beech mein chhodna chahte hain?')) switchTab('home'); }
+
+  function renderSaved() {
+    const box = document.getElementById('saved-list');
+    const items = allQuestions.filter(q => savedIds.includes(q.id));
+    if (!items.length) { box.innerHTML = '<p style="color:var(--muted); font-size:13px;">Abhi koi question save nahi hai. Quiz ke dauran "☆ Save" par click karein.</p>'; return; }
+    box.innerHTML = items.map(q => `
+      <div class="q-card" style="margin-bottom:10px;">
+        <div style="font-size:14px; font-weight:600; margin-bottom:6px;">${q.q}</div>
+        <div style="font-size:12px; color:var(--green); margin-bottom:4px;">Answer: ${q.options[q.correct]}</div>
+        <div style="font-size:12px; color:var(--muted);">${q.explanation}</div>
+      </div>
+    `).join('');
+  }
+
+  function updateStatsUI() {
+    document.getElementById('stat-att').textContent = stats.attempted;
+    const acc = stats.attempted ? Math.round((stats.correct / stats.attempted) * 100) : 0;
+    document.getElementById('stat-acc').textContent = `${acc}%`;
+    document.getElementById('drawer-saved').textContent = savedIds.length;
+  }
+
+  function resetStats() {
+    if (confirm('Sara saved data aur stats clear karein?')) {
+      localStorage.clear(); savedIds = []; stats = { attempted: 0, correct: 0 };
+      updateStatsUI(); alert('Data reset ho gaya.');
+    }
+  }
+
+  initApp();
+</script>
+</body>
+</html>
+ 
